@@ -1,0 +1,10 @@
+
+render_owner_id = "usr-replace-with-your-render-owner-id"
+name_prefix     = "name"
+region          = "your_region"
+db_plan         = "free"
+web_plan        = "free"
+image_tag       = "latest"
+app_env         = "lab-v1"
+flask_secret_key = "replace-with-at-least-32-random-characters"
+

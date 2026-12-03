@@ -20,7 +20,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: DockerFile
+      dockerfile: Dockerfile
     network_mode: host
     restart: unless-stopped
     environment:

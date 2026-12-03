@@ -14,9 +14,9 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "local-development-key")
 
 @contextmanager
 def database_cursor():
-    database_url = os.environ.get("DATABASE_URL")
-    if database_url:
-        connection = psycopg.connect(database_url, connect_timeout=5)
+    url = os.environ.get("DATABASE_URL")
+    if url:
+        connection = psycopg.connect(url, connect_timeout=5)
     else:
         connection = psycopg.connect(
             dbname=os.environ.get("POSTGRES_DB", "pizzeriadb"),
