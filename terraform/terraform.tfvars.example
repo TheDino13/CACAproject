@@ -1,6 +1,6 @@
 
 render_owner_id = "usr-replace-with-your-render-owner-id"
-name_prefix     = "name"
+name_prefix     = "cookie-recipes-lab"
 region          = "your_region"
 db_plan         = "free"
 web_plan        = "free"

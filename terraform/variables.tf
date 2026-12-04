@@ -13,7 +13,7 @@ variable "render_owner_id" {
 variable "name_prefix" {
   description = "Unique prefix used for Render resource names."
   type        = string
-  default     = "pizzawsb-lab"
+  default     = "cookie-recipes-lab"
 }
 
 variable "region" {
