@@ -19,7 +19,7 @@ def database_cursor():
         connection = psycopg.connect(url, connect_timeout=5)
     else:
         connection = psycopg.connect(
-            dbname=os.environ.get("POSTGRES_DB", "pizzeriadb"),
+            dbname=os.environ.get("POSTGRES_DB", "cookierecipesdb"),
             user=os.environ.get("POSTGRES_USER", "postgres"),
             password=os.environ.get("POSTGRES_PASSWORD", ""),
             host=os.environ.get("POSTGRES_HOST", "localhost"),

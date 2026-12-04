@@ -35,7 +35,7 @@ spec:
               containerPort: 5432
           env:
             - name: POSTGRES_DB
-              value: pizzeriadb
+              value: cookierecipesdb
             - name: POSTGRES_USER
               value: postgres
             - name: POSTGRES_PASSWORD
@@ -137,7 +137,7 @@ spec:
             - name: POSTGRES_PORT
               value: "5432"
             - name: POSTGRES_DB
-              value: pizzeriadb
+              value: cookierecipesdb
             - name: POSTGRES_USER
               value: postgres
             - name: POSTGRES_PASSWORD

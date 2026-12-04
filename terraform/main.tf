@@ -15,20 +15,19 @@ provider "render" {
 }
 
 resource "render_postgres" "db" {
-  name          = "${var.name_prefix}-db"
+  name          = "cookie-recipes-db"
   plan          = var.db_plan
   region        = var.region
   version       = "16"
-  database_name = "pizzeriadb"
-  database_user = "pizzeria"
+  database_name = "cookierecipesdb"
+  database_user = "cookiechef"
 }
 
 resource "render_web_service" "app" {
-  name              = "${var.name_prefix}-web"
+  name              = "cookie-recipes"
   plan              = var.web_plan
   region            = var.region
   health_check_path = "/"
-  num_instances     = 1
 
   runtime_source = {
     image = {
@@ -54,6 +53,6 @@ resource "render_web_service" "app" {
 }
 
 output "app_url" {
-  description = "Public URL for the PizzaWSB web service."
+  description = "Public URL for the cookie recipes website."
   value       = render_web_service.app.url
 }
