@@ -3,71 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pizza Menu new</title>
+  <title>The Cookie Jar | Cookie Recipes</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #20251f;
-      --muted: #687168;
-      --line: #d9dfd7;
-      --paper: #f7f8f3;
-      --green: #245b43;
-      --green-soft: #e5eee6;
+      --ink: #39251d;
+      --muted: #806b5d;
+      --line: #ead9c7;
+      --paper: #fffaf3;
+      --cream: #fffdf9;
+      --caramel: #9c542f;
+      --caramel-dark: #713b24;
+      --caramel-soft: #f7e9d8;
       --red: #a53c2f;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--paper);
+      background:
+        radial-gradient(ellipse at 12% 4%, #f8ead8 0, transparent 30rem),
+        var(--paper);
       color: var(--ink);
-      font: 16px/1.5 Georgia, "Times New Roman", serif;
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main { width: min(1040px, calc(100% - 32px)); margin: 48px auto; }
-    header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
-    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; }
-    header p, .hint { color: var(--muted); margin: 8px 0 0; }
-    h2 { margin: 0 0 16px; font-size: 1.35rem; font-weight: 500; }
-    section { padding: 28px 0; border-bottom: 1px solid var(--line); }
-    form { display: grid; gap: 12px; }
-    .new-item { grid-template-columns: 1.1fr 2fr 140px auto; align-items: end; }
-    label { display: grid; gap: 5px; color: var(--muted); font: 600 .78rem/1.3 system-ui, sans-serif; }
+    main { width: min(1120px, calc(100% - 36px)); margin: 0 auto 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--caramel-soft); font-size: 23px; }
+    .brand-name { font: 700 1.15rem/1 Georgia, serif; }
+    .header-note { color: var(--muted); font-size: .9rem; }
+    .hero {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px;
+      padding: clamp(42px, 8vw, 88px) 0 58px;
+    }
+    .eyebrow { color: var(--caramel); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { max-width: 700px; margin: 12px 0; font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: .98; letter-spacing: -.055em; font-weight: 500; }
+    .hero p { max-width: 570px; color: var(--muted); font-size: 1.08rem; margin: 18px 0 0; }
+    .hero-cookie { display: grid; place-items: center; width: clamp(120px, 19vw, 220px); aspect-ratio: 1; border-radius: 50%; background: #f4dfc3; box-shadow: inset -13px -13px 0 #e9c99f, 0 18px 40px #663e211c; font-size: clamp(4rem, 10vw, 7rem); transform: rotate(-12deg); }
+    .content-grid { display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.6fr); align-items: start; gap: 38px; }
+    .panel, .recipe-card { border: 1px solid var(--line); border-radius: 18px; background: var(--cream); box-shadow: 0 8px 28px #663e210a; }
+    .panel { position: sticky; top: 20px; padding: 23px; }
+    h2 { margin: 0 0 5px; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+    .hint { color: var(--muted); margin: 0 0 20px; font-size: .9rem; }
+    form { display: grid; gap: 13px; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; }
     input, textarea {
-      width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 3px;
-      background: #fff; color: var(--ink); padding: 10px 11px; font: 1rem system-ui, sans-serif;
+      width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 9px;
+      background: #fff; color: var(--ink); padding: 10px 11px; font: .92rem/1.45 system-ui, sans-serif;
     }
-    textarea { min-height: 42px; resize: vertical; }
+    textarea { min-height: 72px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid #c47b4c; outline-offset: 1px; }
+    .time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     button {
-      min-height: 42px; padding: 9px 14px; border: 1px solid var(--green); border-radius: 3px;
-      background: var(--green); color: #fff; cursor: pointer; font: 600 .9rem system-ui, sans-serif;
+      min-height: 42px; padding: 10px 15px; border: 1px solid var(--caramel-dark); border-radius: 9px;
+      background: var(--caramel-dark); color: #fff; cursor: pointer; font: 700 .9rem system-ui, sans-serif;
     }
-    button:hover { background: #194832; }
+    button:hover { background: var(--caramel); }
     button:disabled, input:disabled, textarea:disabled { opacity: .55; cursor: not-allowed; }
-    .items { display: grid; }
-    .item { display: grid; grid-template-columns: 1.1fr 2fr 140px auto; gap: 12px; align-items: end; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .item-actions { display: flex; gap: 8px; }
-    .delete { background: transparent; border-color: var(--red); color: var(--red); }
-    .delete:hover { background: #f5e7e3; }
-    .flash, .database-error { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--green); background: var(--green-soft); }
-    .database-error { border-color: var(--red); background: #f5e7e3; }
-    .empty { color: var(--muted); padding: 16px 0; }
-    @media (max-width: 720px) {
-      main { margin: 28px auto; }
-      .new-item, .item { grid-template-columns: 1fr 1fr; }
-      .new-item label:nth-child(2), .item label:nth-child(2) { grid-column: 1 / -1; }
-      .item-actions { grid-column: 1 / -1; }
+    .recipe-section { min-width: 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+    .section-heading h2 { font-size: 1.9rem; }
+    .recipe-count { color: var(--muted); font-size: .85rem; }
+    .recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .recipe-card { min-width: 0; overflow: hidden; }
+    .card-top { display: flex; align-items: center; gap: 12px; padding: 17px 17px 12px; }
+    .cookie-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; background: var(--caramel-soft); font-size: 26px; }
+    h3 { margin: 0; font-size: 1.23rem; line-height: 1.15; font-weight: 500; }
+    .recipe-card form { padding: 0 17px 17px; }
+    .recipe-card textarea { min-height: 66px; }
+    .recipe-card .time-fields { margin-top: 1px; }
+    .recipe-card .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .recipe-card .delete { min-height: 38px; padding: 8px 10px; border-color: transparent; background: transparent; color: var(--red); }
+    .recipe-card .delete:hover { background: #f8ece7; }
+    .flash, .database-error { margin: 18px 0; padding: 12px 15px; border-radius: 9px; background: var(--caramel-soft); color: var(--caramel-dark); }
+    .database-error { background: #f8ece7; color: var(--red); }
+    .empty { grid-column: 1 / -1; padding: 35px 20px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; background: #fffdf9a8; }
+    @media (max-width: 850px) {
+      .content-grid { grid-template-columns: 1fr; gap: 30px; }
+      .panel { position: static; }
     }
-    @media (max-width: 420px) {
-      .new-item, .item { grid-template-columns: 1fr; }
-      .new-item label:nth-child(2), .item label:nth-child(2), .item-actions { grid-column: auto; }
+    @media (max-width: 620px) {
+      main { width: min(100% - 28px, 520px); }
+      .header-note { display: none; }
+      .hero { grid-template-columns: 1fr auto; gap: 12px; padding: 50px 0 38px; }
+      .hero-cookie { width: 90px; font-size: 3.5rem; }
+      .hero p { font-size: .98rem; }
+      .recipes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 400px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cookie { display: none; }
+      .panel { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Pizza Menu</h1>
-      <p>Manage menu items and prices</p>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🍪</span><span class="brand-name">The Cookie Jar</span></div>
+      <span class="header-note">A little sweetness, made from scratch</span>
     </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow">Fresh from the oven</span>
+        <h1 id="page-title">Recipes worth<br>sharing.</h1>
+        <p>A cozy collection of cookie favorites, from soft-baked classics to your next kitchen experiment.</p>
+      </div>
+      <div class="hero-cookie" aria-hidden="true">🍪</div>
+    </section>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
@@ -76,54 +124,64 @@
     {% endwith %}
 
     {% if database_error %}
-      <p class="database-error" role="alert">Unable to connect to PostgreSQL. Check that the server is running and that the POSTGRES_* settings in .env are correct.</p>
+      <p class="database-error" role="alert">We couldn't reach the recipe box. Check that the database is running and that your POSTGRES_* settings are correct.</p>
     {% endif %}
 
-    <section>
-      <h2>Add an item</h2>
-      <form class="new-item" action="{{ url_for('create_item') }}" method="post">
-        <label>Name
-          <input name="name" maxlength="120" required {% if database_error %}disabled{% endif %}>
-        </label>
-        <label>Description
-          <input name="description" {% if database_error %}disabled{% endif %}>
-        </label>
-        <label>Price (PLN)
-          <input name="price" type="number" min="0" step="0.01" required {% if database_error %}disabled{% endif %}>
-        </label>
-        <button type="submit" {% if database_error %}disabled{% endif %}>Add item</button>
-      </form>
-    </section>
+    <div class="content-grid">
+      <section class="panel" aria-labelledby="new-recipe-title">
+        <h2 id="new-recipe-title">Add a recipe</h2>
+        <p class="hint">Save a new favorite to your collection.</p>
+        <form action="{{ url_for('create_item') }}" method="post">
+          <label>Cookie name
+            <input name="name" maxlength="120" placeholder="e.g. Brown Butter Chocolate Chip" required {% if database_error %}disabled{% endif %}>
+          </label>
+          <label>Ingredients &amp; method
+            <textarea name="description" placeholder="Flour, butter, chocolate; mix, chill, and bake..." {% if database_error %}disabled{% endif %}></textarea>
+          </label>
+          <label>Bake time (minutes)
+            <input name="price" type="number" min="0" step="0.01" placeholder="12" required {% if database_error %}disabled{% endif %}>
+          </label>
+          <button type="submit" {% if database_error %}disabled{% endif %}>+ Add to the jar</button>
+        </form>
+      </section>
 
-    <section>
-      <h2>Menu items</h2>
-      {% if items %}
-        <div class="items">
-          {% for item in items %}
-            <div class="item">
-              <form id="update-{{ item[0] }}" action="{{ url_for('update_item', item_id=item[0]) }}" method="post"></form>
-              <label>Name
-                <input form="update-{{ item[0] }}" name="name" value="{{ item[1] }}" maxlength="120" required>
-              </label>
-              <label>Description
-                <input form="update-{{ item[0] }}" name="description" value="{{ item[2] }}">
-              </label>
-              <label>Price (PLN)
-                <input form="update-{{ item[0] }}" name="price" type="number" min="0" step="0.01" value="{{ item[3] }}" required>
-              </label>
-              <div class="item-actions">
-                <button form="update-{{ item[0] }}" type="submit">Save</button>
-                <form action="{{ url_for('delete_item', item_id=item[0]) }}" method="post">
-                  <button class="delete" type="submit">Delete</button>
-                </form>
-              </div>
-            </div>
-          {% endfor %}
+      <section class="recipe-section" aria-labelledby="recipes-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">Made with love</span><h2 id="recipes-title">The recipe box</h2></div>
+          {% if items %}<span class="recipe-count">{{ items|length }} recipe{% if items|length != 1 %}s{% endif %}</span>{% endif %}
         </div>
-      {% elif not database_error %}
-        <p class="empty">No menu items yet. Add the first item above.</p>
-      {% endif %}
-    </section>
+        {% if items %}
+          <div class="recipes">
+            {% for item in items %}
+              <article class="recipe-card">
+                <div class="card-top">
+                  <span class="cookie-icon" aria-hidden="true">🍪</span>
+                  <h3>{{ item[1] }}</h3>
+                </div>
+                <form id="update-{{ item[0] }}" action="{{ url_for('update_item', item_id=item[0]) }}" method="post">
+                  <label>Recipe name
+                    <input name="name" value="{{ item[1] }}" maxlength="120" required>
+                  </label>
+                  <label>Ingredients &amp; method
+                    <textarea name="description">{{ item[2] }}</textarea>
+                  </label>
+                  <label>Bake time (minutes)
+                    <input name="price" type="number" min="0" step="0.01" value="{{ item[3] }}" required>
+                  </label>
+                  <div class="card-actions">
+                    <button type="submit">Save recipe</button>
+                    <button class="delete" type="submit" form="delete-{{ item[0] }}">Remove</button>
+                  </div>
+                </form>
+                <form id="delete-{{ item[0] }}" action="{{ url_for('delete_item', item_id=item[0]) }}" method="post"></form>
+              </article>
+            {% endfor %}
+          </div>
+        {% elif not database_error %}
+          <p class="empty">Your recipe box is waiting. Add the first cookie recipe to get started. 🍪</p>
+        {% endif %}
+      </section>
+    </div>
   </main>
 </body>
 </html>

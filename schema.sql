@@ -6,6 +6,6 @@
   );
 
   INSERT INTO menu_items (name, description, price) VALUES
-      ('Margherita', 'Tomato, mozzarella, basil', 8.50),
-      ('Pepperoni', 'Tomato, mozzarella, pepperoni', 10.00);
+      ('Chocolate Chip Cookies', 'Butter, brown sugar, flour, and dark chocolate', 12.00),
+      ('Chewy Oatmeal Raisin', 'Rolled oats, cinnamon, and plump raisins', 11.00);
       
